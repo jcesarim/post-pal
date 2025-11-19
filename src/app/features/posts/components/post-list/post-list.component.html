@@ -1,0 +1,73 @@
+<div class="post-list-container">
+  <div class="header">
+    <h1>Gestión de Publicaciones</h1>
+    <a routerLink="/posts/create" class="btn btn-primary"> <span>+</span> Nueva Publicación </a>
+  </div>
+
+  <div class="posts-grid">
+    @for (post of displayedPosts(); track post.id) {
+    <div class="post-card">
+      <div class="post-header">
+        <h3 class="post-title">{{ post.title }}</h3>
+        <span class="user-badge">Usuario {{ post.userId }}</span>
+      </div>
+      <p class="post-body">{{ post.body }}</p>
+      <div class="post-actions">
+        <button class="btn btn-view" (click)="viewPost(post)" type="button">Ver</button>
+        <button class="btn btn-edit" (click)="editPost(post)" type="button">Editar</button>
+        <button class="btn btn-delete" (click)="confirmDelete(post)" type="button">Eliminar</button>
+      </div>
+    </div>
+    }
+  </div>
+
+  @if (displayedPosts().length === 0) {
+  <div class="empty-state">
+    <p>No hay publicaciones para mostrar</p>
+  </div>
+  }
+</div>
+
+<!-- Modal de confirmación de eliminación -->
+@if (showDeleteConfirm()) {
+<div class="modal-overlay" (click)="cancelDelete()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <h2>Confirmar Eliminación</h2>
+    <p>¿Estás seguro de que deseas eliminar esta publicación?</p>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" (click)="cancelDelete()" type="button">Cancelar</button>
+      <button class="btn btn-danger" (click)="deletePost()" type="button">Eliminar</button>
+    </div>
+  </div>
+</div>
+}
+
+<!-- Modal de detalle -->
+@if (showModal() && selectedPost()) {
+<div class="modal-overlay" (click)="closeModal()">
+  <div class="modal-content detail-modal" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>Detalle de Publicación</h2>
+      <button class="close-btn" (click)="closeModal()" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="detail-item">
+        <label>ID:</label>
+        <span>{{ selectedPost()?.id }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Usuario ID:</label>
+        <span>{{ selectedPost()?.userId }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Título:</label>
+        <span>{{ selectedPost()?.title }}</span>
+      </div>
+      <div class="detail-item">
+        <label>Contenido:</label>
+        <p>{{ selectedPost()?.body }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+}
